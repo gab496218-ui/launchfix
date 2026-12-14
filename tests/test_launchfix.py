@@ -110,9 +110,9 @@ def test_revert_restores_only_that_game(monkeypatch, tmp_path):
     root = steam_tree(tmp_path)
     path = root / "userdata/7656119/config/localconfig.vdf"
     assert invoke(monkeypatch, "apply", "123", "--steam", root) == 0
-    data = vdf.load(path.open())
-    data["UserLocalConfigStore"]["Software"]["Valve"]["Steam"]["apps"]["999"] = {"LaunchOptions": "kept %command%"}
-    path.write_text(vdf.dumps(data, pretty=True))
+    other = dict(GOOD, appid=999, launch_options="kept %command%")
+    (cli.FIXES / "999.yaml").write_text(yaml.safe_dump(other))
+    assert invoke(monkeypatch, "apply", "999", "--steam", root) == 0  # newer backup, made for a different game
     assert invoke(monkeypatch, "revert", "123", "--steam", root) == 0
     apps = vdf.load(path.open())["UserLocalConfigStore"]["Software"]["Valve"]["Steam"]["apps"]
     assert apps["123"]["LaunchOptions"] == ""

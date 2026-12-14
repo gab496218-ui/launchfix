@@ -85,7 +85,7 @@ def run(args) -> int:
             return 0
         path.parent.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        backup = path.with_name(path.name + f".launchfix-{stamp}.bak")
+        backup = path.with_name(path.name + f".launchfix-{args.appid}-{stamp}.bak")
         backup.write_bytes(path.read_bytes() if path.exists() else b"")
         key = next((key for key in node if key.casefold() == "launchoptions"), "LaunchOptions")
         node[key] = suggested
@@ -98,7 +98,7 @@ def run(args) -> int:
             raise ValueError("Steam is running; close it or pass --force")
         root = steam_dir(args.steam)
         path = localconfig(root, choose_user(root, args.user))
-        backups = sorted(path.parent.glob("localconfig.vdf.launchfix-*.bak"))
+        backups = sorted(path.parent.glob(f"localconfig.vdf.launchfix-{args.appid}-*.bak"))
         if not backups:
             raise ValueError("no launchfix backup found")
         previous = launch_options(load(backups[-1]) if backups[-1].stat().st_size else {}, args.appid)[1]
