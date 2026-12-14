@@ -1,0 +1,2 @@
+- [ ] I tested this launch option myself (distro + date are in `tested:`)
+- [ ] `source:` links to where it came from

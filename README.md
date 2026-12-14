@@ -1,0 +1,27 @@
+<p align="center"><img src="brand/concepts/b-symbol.svg" width="96" alt="launchfix logo"></p>
+
+# launchfix
+
+Community-tested Steam launch options for Linux, one small YAML file per game, plus a CLI that applies them for you.
+
+ProtonDB tells you *that* someone got a game running. launchfix stores *the exact line they used*, checks it in CI, and puts it into Steam with a backup.
+
+```sh
+pipx install git+https://github.com/gab496218-ui/launchfix
+launchfix scan              # installed games that have a known fix
+launchfix show 1091500      # see the fix
+launchfix apply 1091500     # write it into Steam (close Steam first; a backup is made)
+launchfix revert 1091500    # undo
+```
+
+## Add a fix (5 minutes, no Python needed)
+
+1. Copy `launchfix/fixes/_example.yaml.txt` to `launchfix/fixes/<appid>.yaml` (the appid is the number in the game's Steam store URL).
+2. Fill it in with a launch option **you tested yourself**, and link where it came from.
+3. Open a pull request. CI checks the format.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Looking for something to do? Check the [good first issues](../../issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
+## License
+
+MIT

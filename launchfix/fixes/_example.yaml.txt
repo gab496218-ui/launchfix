@@ -1,0 +1,12 @@
+# Example only; this file is intentionally not validated.
+appid: 1091500
+name: Cyberpunk 2077
+launch_options: "PROTON_ENABLE_NVAPI=1 %command%"
+proton: "GE-Proton"
+gpu: [nvidia]
+notes: "Enables DLSS on NVIDIA."
+source: "https://www.protondb.com/app/1091500"
+tested:
+  - date: 2026-12-14
+    distro: CachyOS
+    by: github-username

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "launchfix"
+version = "0.1.0"
+description = "Community database of Steam on Linux launch fixes"
+requires-python = ">=3.10"
+dependencies = ["pyyaml", "vdf", "jsonschema"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+launchfix = "launchfix.cli:main"
+
+[tool.setuptools]
+packages = ["launchfix"]
+
+[tool.setuptools.package-data]
+launchfix = ["fixes/*.yaml", "schema/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
