@@ -128,6 +128,8 @@ def test_new_writes_valid_fix_from_steam_manifest_and_refuses_overwrite(monkeypa
     rc = invoke(
         monkeypatch,
         "new",
+        "--by",
+        "tester",
         "123",
         "--steam",
         root,
@@ -156,6 +158,8 @@ def test_new_writes_valid_fix_from_steam_manifest_and_refuses_overwrite(monkeypa
     assert invoke(
         monkeypatch,
         "new",
+        "--by",
+        "tester",
         "123",
         "--name",
         "Other Name",
@@ -176,6 +180,8 @@ def test_new_rejects_invalid_fix_and_unknown_uninstalled_name(monkeypatch, tmp_p
     assert invoke(
         monkeypatch,
         "new",
+        "--by",
+        "tester",
         "999999",
         "--steam",
         root,
@@ -190,6 +196,8 @@ def test_new_rejects_invalid_fix_and_unknown_uninstalled_name(monkeypatch, tmp_p
     assert invoke(
         monkeypatch,
         "new",
+        "--by",
+        "tester",
         "999999",
         "--name",
         "Custom Game",

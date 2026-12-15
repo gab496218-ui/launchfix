@@ -184,7 +184,7 @@ def main() -> None:
     new.add_argument("--proton")
     new.add_argument("--gpu", nargs="+", choices=["nvidia", "amd", "intel", "any"])
     new.add_argument("--distro", default="Linux")
-    new.add_argument("--by", default="contributor")
+    new.add_argument("--by", required=True, help="your name or GitHub username")
     args = parser.parse_args()
     try:
         raise SystemExit(run(args))
