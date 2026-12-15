@@ -1,0 +1,19 @@
+appid: 1142710
+name: 'Total War: WARHAMMER III'
+launch_options: PROTON_ENABLE_WAYLAND=1 %command%
+gpu:
+- amd
+- nvidia
+notes: Fixes black screen flicker when a campaign loads. 5 ProtonDB reports needed
+  this.
+source: https://www.protondb.com/app/1142710
+tested:
+- date: '2026-08-21'
+  distro: openSUSE Tumbleweed
+  by: ProtonDB report
+- date: '2026-07-31'
+  distro: Ubuntu 25.04
+  by: ProtonDB report
+- date: '2026-06-15'
+  distro: Fedora Linux 43
+  by: ProtonDB report

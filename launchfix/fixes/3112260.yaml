@@ -1,0 +1,19 @@
+appid: 3112260
+name: Virtua Fighter 5 R.E.V.O. World Stage
+launch_options: SteamDeck=1 %command%
+gpu:
+- amd
+- nvidia
+notes: Since the 12 November patch the game crashes on start without it. 6 ProtonDB
+  reports needed this.
+source: https://www.protondb.com/app/3112260
+tested:
+- date: '2026-06-12'
+  distro: Nobara Linux 43
+  by: ProtonDB report
+- date: '2026-06-09'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2025-11-27'
+  distro: Arch Linux
+  by: ProtonDB report

@@ -1,0 +1,19 @@
+appid: 945360
+name: Among Us
+launch_options: PROTON_USE_WINED3D=1 %command%
+gpu:
+- amd
+- intel
+- nvidia
+notes: Fixes laggy menus and poor performance. 7 ProtonDB reports needed this.
+source: https://www.protondb.com/app/945360
+tested:
+- date: '2026-08-02'
+  distro: Mageia 9
+  by: ProtonDB report
+- date: '2026-05-09'
+  distro: Ubuntu 24.04.4 LTS
+  by: ProtonDB report
+- date: '2026-04-16'
+  distro: Void Linux
+  by: ProtonDB report

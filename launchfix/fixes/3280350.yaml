@@ -1,0 +1,18 @@
+appid: 3280350
+name: 'DEATH STRANDING 2: ON THE BEACH'
+launch_options: VKD3D_CONFIG=nodxr %command%
+gpu:
+- nvidia
+notes: Fixes the vkCreateComputePipelines error popup on start. 29 ProtonDB reports
+  needed this.
+source: https://www.protondb.com/app/3280350
+tested:
+- date: '2026-03-25'
+  distro: Ubuntu Core 22
+  by: ProtonDB report
+- date: '2026-03-24'
+  distro: Fedora Linux 43
+  by: ProtonDB report
+- date: '2026-03-22'
+  distro: Zorin OS 18
+  by: ProtonDB report

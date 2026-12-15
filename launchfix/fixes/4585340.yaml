@@ -1,0 +1,19 @@
+appid: 4585340
+name: Horse Magnifier
+launch_options: '%command% --rendering-driver vulkan'
+gpu:
+- amd
+- nvidia
+notes: The game defaults to D3D12 and fails. This switches it to Vulkan. 5 ProtonDB
+  reports needed this.
+source: https://www.protondb.com/app/4585340
+tested:
+- date: '2026-10-12'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2026-10-03'
+  distro: Linux Mint 22.3
+  by: ProtonDB report
+- date: '2026-09-18'
+  distro: Fedora Linux 44
+  by: ProtonDB report

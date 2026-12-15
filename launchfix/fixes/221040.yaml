@@ -1,0 +1,17 @@
+appid: 221040
+name: Resident Evil 6
+launch_options: PROTON_USE_WINED3D=1 PROTON_FORCE_LARGE_ADDRESS_AWARE=1 %command%
+gpu:
+- nvidia
+notes: Stops the constant online disconnects. 5 ProtonDB reports needed this.
+source: https://www.protondb.com/app/221040
+tested:
+- date: '2026-04-06'
+  distro: Bazzite
+  by: ProtonDB report
+- date: '2026-03-08'
+  distro: Fedora Linux 43
+  by: ProtonDB report
+- date: '2026-03-01'
+  distro: CachyOS
+  by: ProtonDB report

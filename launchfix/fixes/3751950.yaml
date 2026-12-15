@@ -1,0 +1,19 @@
+appid: 3751950
+name: Assassin's Creed Black Flag Resynced
+launch_options: PROTON_NO_NTSYNC=1 %command%
+gpu:
+- amd
+- nvidia
+notes: Without it Ubisoft Connect hangs and never starts the game. 4 ProtonDB reports
+  needed this.
+source: https://www.protondb.com/app/3751950
+tested:
+- date: '2026-08-29'
+  distro: SteamOS Holo
+  by: ProtonDB report
+- date: '2026-07-14'
+  distro: Fedora Linux 44
+  by: ProtonDB report
+- date: '2026-07-14'
+  distro: CachyOS
+  by: ProtonDB report

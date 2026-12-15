@@ -24,6 +24,10 @@ launchfix revert 1091500    # undo
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Looking for something to do? Check the [good first issues](../../issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
+## Data
+
+Fix files whose `tested` entries say `ProtonDB report` come from the public [ProtonDB data export](https://github.com/bdefore/protondb-data), made available under the [Open Database License](https://opendatacommons.org/licenses/odbl/). Each was picked because several reports said the game did not work out of the box and did work with that launch option. Those files are under the ODbL; the code is MIT.
+
 ## Credits
 
 Built by Gab with help from AI coding tools: [Claude Code](https://claude.com/claude-code) (Anthropic) and [Codex](https://openai.com/codex) (OpenAI) wrote and reviewed much of the code.

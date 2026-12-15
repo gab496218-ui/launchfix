@@ -1,0 +1,16 @@
+appid: 1361210
+name: 'Warhammer 40,000: Darktide'
+launch_options: '%command% --lua-heap-mb-size 2048'
+gpu:
+- amd
+- nvidia
+notes: Stops freezes and crashes that could lock up the whole desktop. 4 ProtonDB
+  reports needed this.
+source: https://www.protondb.com/app/1361210
+tested:
+- date: '2026-07-19'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2026-06-08'
+  distro: Bazzite
+  by: ProtonDB report

@@ -1,0 +1,19 @@
+appid: 1133870
+name: Space Engineers 2
+launch_options: PROTON_HIDE_NVIDIA_GPU=1 %command%
+gpu:
+- intel
+- nvidia
+notes: Fixes the crash about missing components on first start. 7 ProtonDB reports
+  needed this.
+source: https://www.protondb.com/app/1133870
+tested:
+- date: '2026-04-03'
+  distro: Pop!_OS 24.04 LTS
+  by: ProtonDB report
+- date: '2026-02-26'
+  distro: Bazzite
+  by: ProtonDB report
+- date: '2025-12-26'
+  distro: Linux Mint 22.2
+  by: ProtonDB report

@@ -1,0 +1,18 @@
+appid: 1422450
+name: Deadlock
+launch_options: DXVK_CONFIG="dxvk.enableNvRawAccessChains=False" %command%
+gpu:
+- nvidia
+notes: Fixes a permanent freeze during fights on NVIDIA drivers. 5 ProtonDB reports
+  needed this.
+source: https://www.protondb.com/app/1422450
+tested:
+- date: '2026-10-15'
+  distro: Bazzite
+  by: ProtonDB report
+- date: '2026-10-13'
+  distro: Arch Linux
+  by: ProtonDB report
+- date: '2026-10-02'
+  distro: CachyOS
+  by: ProtonDB report

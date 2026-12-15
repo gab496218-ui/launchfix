@@ -1,0 +1,19 @@
+appid: 678960
+name: CODE VEIN
+launch_options: WINE_CPU_TOPOLOGY=8:0,1,2,3,4,5,6,7 %command%
+gpu:
+- intel
+- nvidia
+notes: Fixes the crash on start on Intel 12th gen and newer hybrid CPUs. Change 8
+  and the core list to match your CPU's P-cores. 6 ProtonDB reports needed this.
+source: https://www.protondb.com/app/678960
+tested:
+- date: '2026-06-13'
+  distro: Arch Linux
+  by: ProtonDB report
+- date: '2026-04-19'
+  distro: EndeavourOS Linux
+  by: ProtonDB report
+- date: '2026-03-22'
+  distro: CachyOS
+  by: ProtonDB report

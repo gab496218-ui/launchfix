@@ -1,0 +1,18 @@
+appid: 3946950
+name: Click the Button
+launch_options: '%command% --rendering-driver vulkan'
+gpu:
+- amd
+notes: The game crashes with its default D3D12 renderer. This switches it to Vulkan.
+  5 ProtonDB reports needed this.
+source: https://www.protondb.com/app/3946950
+tested:
+- date: '2026-08-28'
+  distro: SteamOS Holo
+  by: ProtonDB report
+- date: '2026-08-27'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2026-08-21'
+  distro: Fedora Linux 44
+  by: ProtonDB report

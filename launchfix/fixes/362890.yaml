@@ -1,0 +1,19 @@
+appid: 362890
+name: Black Mesa
+launch_options: PROTON_FORCE_LARGE_ADDRESS_AWARE=1 PROTON_USE_WOW64=1 %command%
+gpu:
+- amd
+- intel
+- nvidia
+notes: Stops out of memory crashes. 5 ProtonDB reports needed this.
+source: https://www.protondb.com/app/362890
+tested:
+- date: '2026-11-01'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2026-07-26'
+  distro: Artix Linux
+  by: ProtonDB report
+- date: '2026-07-16'
+  distro: Garuda Linux Broadwing
+  by: ProtonDB report

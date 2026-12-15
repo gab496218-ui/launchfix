@@ -1,0 +1,18 @@
+appid: 1462040
+name: FINAL FANTASY VII REMAKE INTERGRADE
+launch_options: '%command% -d3d11'
+gpu:
+- nvidia
+notes: Runs the game in DirectX 11. Reporters say it needs this to work properly.
+  4 ProtonDB reports needed this.
+source: https://www.protondb.com/app/1462040
+tested:
+- date: '2026-07-17'
+  distro: EndeavourOS Linux
+  by: ProtonDB report
+- date: '2026-06-22'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2026-02-11'
+  distro: Linux Mint 21.3
+  by: ProtonDB report

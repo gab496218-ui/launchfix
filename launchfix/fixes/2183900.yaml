@@ -1,0 +1,18 @@
+appid: 2183900
+name: 'Warhammer 40,000: Space Marine 2'
+launch_options: PROTON_USE_NTSYNC=1 %command%
+gpu:
+- amd
+notes: Fixes the issues reporters had, together with Steam shader pre-caching on.
+  4 ProtonDB reports needed this.
+source: https://www.protondb.com/app/2183900
+tested:
+- date: '2026-10-30'
+  distro: Bazzite
+  by: ProtonDB report
+- date: '2026-10-24'
+  distro: Fedora Linux 42
+  by: ProtonDB report
+- date: '2026-10-17'
+  distro: Nobara Linux 44
+  by: ProtonDB report

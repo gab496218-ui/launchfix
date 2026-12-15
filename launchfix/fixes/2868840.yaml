@@ -1,0 +1,13 @@
+appid: 2868840
+name: Slay the Spire 2
+launch_options: '%command% --rendering-driver vulkan'
+gpu:
+- amd
+- nvidia
+notes: Uses the Windows build with Vulkan rendering, which fixed multiplayer disconnects
+  after about 45 minutes in the native build. 4 ProtonDB reports needed this.
+source: https://www.protondb.com/app/2868840
+tested:
+- date: '2026-09-15'
+  distro: CachyOS
+  by: ProtonDB report

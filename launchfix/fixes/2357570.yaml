@@ -1,0 +1,19 @@
+appid: 2357570
+name: Overwatch 2
+launch_options: DXVK_CONFIG="dxvk.trackPipelineLifetime = True;" %command%
+gpu:
+- intel
+- nvidia
+notes: Stops a memory leak that could use up all RAM within minutes, even in the main
+  menu. 8 ProtonDB reports needed this.
+source: https://www.protondb.com/app/2357570
+tested:
+- date: '2026-10-23'
+  distro: Bazzite
+  by: ProtonDB report
+- date: '2026-10-20'
+  distro: Gentoo Linux
+  by: ProtonDB report
+- date: '2026-10-11'
+  distro: Freedesktop SDK 26.08
+  by: ProtonDB report

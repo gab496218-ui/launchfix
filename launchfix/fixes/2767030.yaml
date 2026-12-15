@@ -1,0 +1,20 @@
+appid: 2767030
+name: Marvel Rivals
+launch_options: SteamDeck=1 %command%
+gpu:
+- amd
+- intel
+- nvidia
+notes: The game does not open without it. Skips the NetEase launcher. 5 ProtonDB reports
+  needed this.
+source: https://www.protondb.com/app/2767030
+tested:
+- date: '2026-08-30'
+  distro: Linux Mint 22.3
+  by: ProtonDB report
+- date: '2026-07-27'
+  distro: Nobara Linux 36
+  by: ProtonDB report
+- date: '2026-04-27'
+  distro: Bazzite
+  by: ProtonDB report

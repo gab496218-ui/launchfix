@@ -1,0 +1,21 @@
+appid: 1962700
+name: Subnautica 2
+launch_options: VKD3D_DISABLE_EXTENSIONS=VK_EXT_mesh_shader,VK_NV_raw_access_chains
+  %command%
+gpu:
+- amd
+- intel
+- nvidia
+notes: Without it the game crashes on start or hangs on a menu with no items. 49 ProtonDB
+  reports needed this.
+source: https://www.protondb.com/app/1962700
+tested:
+- date: '2026-09-20'
+  distro: CachyOS
+  by: ProtonDB report
+- date: '2026-09-19'
+  distro: Garuda Linux
+  by: ProtonDB report
+- date: '2026-06-09'
+  distro: Ubuntu 24.04.4 LTS
+  by: ProtonDB report
