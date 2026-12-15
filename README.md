@@ -24,6 +24,10 @@ launchfix revert 1091500    # undo
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Looking for something to do? Check the [good first issues](../../issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
+## Credits
+
+Built by Gab with help from AI coding tools: [Claude Code](https://claude.com/claude-code) (Anthropic) and [Codex](https://openai.com/codex) (OpenAI) wrote and reviewed much of the code.
+
 ## License
 
 MIT
