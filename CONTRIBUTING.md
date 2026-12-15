@@ -3,7 +3,8 @@
 Every contribution is welcome, and the easiest one is a single fix file.
 
 ## Adding or updating a fix
-- One file per game: `launchfix/fixes/<appid>.yaml`. The format is in `launchfix/fixes/_example.yaml.txt`.
+- Fastest way: `launchfix new <appid> --options "..." --source <link> --by <your name>` writes and validates the file for you (the game name comes from your Steam library, or pass `--name`).
+- Or by hand, one file per game: `launchfix/fixes/<appid>.yaml`. The format is in `launchfix/fixes/_example.yaml.txt`.
 - Only add launch options you ran yourself. Put your distro and the date under `tested:`.
 - `source:` links to where the fix came from (ProtonDB report, forum post, wiki).
 - If a fix already exists and worked for you too, add yourself under `tested:`. That counts as a contribution.

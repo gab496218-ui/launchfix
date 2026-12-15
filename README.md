@@ -18,9 +18,11 @@ launchfix revert 1091500    # undo
 
 ## Add a fix (5 minutes, no Python needed)
 
-1. Copy `launchfix/fixes/_example.yaml.txt` to `launchfix/fixes/<appid>.yaml` (the appid is the number in the game's Steam store URL).
-2. Fill it in with a launch option **you tested yourself**, and link where it came from.
-3. Open a pull request. CI checks the format.
+1. Run `launchfix new <appid> --options "..." --source <link> --by <your name>` (the appid is the number in the game's Steam store URL). It writes `launchfix/fixes/<appid>.yaml` and checks the format.
+2. Use a launch option **you tested yourself**, and link where it came from.
+3. Open a pull request. CI checks the format again.
+
+Prefer to write the YAML yourself? Copy `launchfix/fixes/_example.yaml.txt` to `launchfix/fixes/<appid>.yaml` instead.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Looking for something to do? Check the [good first issues](../../issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
