@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/concepts/b-symbol.svg" width="96" alt="launchfix logo"></p>
+<p align="center"><img src="brand/final/lockup-color.svg" width="420" alt="launchfix"></p>
 
 # launchfix
 
