@@ -117,3 +117,85 @@ def test_revert_restores_only_that_game(monkeypatch, tmp_path):
     apps = vdf.load(path.open())["UserLocalConfigStore"]["Software"]["Valve"]["Steam"]["apps"]
     assert apps["123"]["LaunchOptions"] == ""
     assert apps["999"]["LaunchOptions"] == "kept %command%"
+
+
+def test_new_writes_valid_fix_from_steam_manifest_and_refuses_overwrite(monkeypatch, tmp_path):
+    from datetime import date
+    import launchfix.cli as cli
+
+    monkeypatch.setattr(cli, "FIXES", tmp_path / "fixes")
+    root = steam_tree(tmp_path)
+    rc = invoke(
+        monkeypatch,
+        "new",
+        "123",
+        "--steam",
+        root,
+        "--options",
+        "PROTON_ENABLE_NVAPI=1 %command%",
+        "--source",
+        "https://www.protondb.com/app/123",
+        "--distro",
+        "CachyOS",
+        "--gpu",
+        "nvidia",
+    )
+    assert rc == 0
+    created = cli.FIXES / "123.yaml"
+    assert created.exists()
+    assert validate_file(created) == []
+    data = yaml.safe_load(created.read_text(encoding="utf-8"))
+    assert data["appid"] == 123
+    assert data["name"] == "Fixture Game"
+    assert data["launch_options"] == "PROTON_ENABLE_NVAPI=1 %command%"
+    assert data["gpu"] == ["nvidia"]
+    assert data["tested"][0]["date"] == date.today().isoformat()
+    assert data["tested"][0]["distro"] == "CachyOS"
+
+    # Existing fix file must not be overwritten.
+    assert invoke(
+        monkeypatch,
+        "new",
+        "123",
+        "--name",
+        "Other Name",
+        "--options",
+        "OTHER=1 %command%",
+        "--source",
+        "https://www.protondb.com/app/123",
+    ) == 1
+    assert yaml.safe_load(created.read_text(encoding="utf-8"))["name"] == "Fixture Game"
+
+
+def test_new_rejects_invalid_fix_and_unknown_uninstalled_name(monkeypatch, tmp_path):
+    import launchfix.cli as cli
+
+    monkeypatch.setattr(cli, "FIXES", tmp_path / "fixes")
+    root = steam_tree(tmp_path)
+    # Appid not in installed fixture and no --name provided.
+    assert invoke(
+        monkeypatch,
+        "new",
+        "999999",
+        "--steam",
+        root,
+        "--options",
+        "FOO=1 %command%",
+        "--source",
+        "https://www.protondb.com/app/999999",
+    ) == 1
+    assert not (cli.FIXES / "999999.yaml").exists()
+
+    # Invalid launch_options (missing %command%) must fail validation and clean up.
+    assert invoke(
+        monkeypatch,
+        "new",
+        "999999",
+        "--name",
+        "Custom Game",
+        "--options",
+        "FOO=1",
+        "--source",
+        "https://www.protondb.com/app/999999",
+    ) == 1
+    assert not (cli.FIXES / "999999.yaml").exists()
