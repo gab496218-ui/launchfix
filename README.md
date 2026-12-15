@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/final/lockup-color.svg" width="420" alt="launchfix"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/final/lockup-on-dark.svg"><img src="brand/final/lockup-color.svg" width="420" alt="launchfix"></picture></p>
 
 # launchfix
 
