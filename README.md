@@ -6,6 +6,8 @@ Community-tested Steam launch options for Linux, one small YAML file per game, p
 
 ProtonDB tells you *that* someone got a game running. launchfix stores *the exact line they used*, checks it in CI, and puts it into Steam with a backup.
 
+![launchfix scan, apply and revert on a test Steam folder](brand/demo.gif)
+
 ```sh
 pipx install git+https://github.com/gab496218-ui/launchfix
 launchfix scan              # installed games that have a known fix

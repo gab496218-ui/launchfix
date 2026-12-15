@@ -91,6 +91,7 @@ def run(args) -> int:
         node[key] = suggested
         with path.open("w", encoding="utf-8") as stream:
             vdf.dump(data, stream, pretty=True)
+        print(f"LaunchOptions for {args.appid} set to: {suggested}\nBackup: {backup.name}")
         return 0
     if args.command == "revert":
         # Only this game's LaunchOptions go back; restoring the whole file would undo everything Steam saved since.
@@ -142,3 +143,7 @@ def main() -> None:
     except (ValueError, OSError, json.JSONDecodeError, yaml.YAMLError) as exc:
         print(f"launchfix: {exc}")
         raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
