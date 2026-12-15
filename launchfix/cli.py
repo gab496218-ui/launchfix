@@ -1,6 +1,6 @@
 import argparse
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import vdf
@@ -111,6 +111,43 @@ def run(args) -> int:
             vdf.dump(data, stream, pretty=True)
         print(f"LaunchOptions for {args.appid} restored to: {previous or '(empty)'}")
         return 0
+    if args.command == "new":
+        try:
+            appid_int = int(args.appid)
+        except ValueError as exc:
+            raise ValueError(f"appid must be a positive integer: {args.appid}") from exc
+        if appid_int <= 0:
+            raise ValueError(f"appid must be a positive integer: {args.appid}")
+        appid_str = str(appid_int)
+        out = FIXES / f"{appid_str}.yaml"
+        if out.exists():
+            raise ValueError(f"fix file already exists: {out}")
+        name = args.name
+        if not name:
+            games = installed_games(steam_dir(args.steam))
+            if appid_str not in games or not games[appid_str][0]:
+                raise ValueError(f"game name not found for appid {appid_str}; pass --name")
+            name = games[appid_str][0]
+        record: dict[str, object] = {
+            "appid": appid_int,
+            "name": name,
+            "launch_options": args.options,
+        }
+        if args.proton:
+            record["proton"] = args.proton
+        if args.gpu:
+            record["gpu"] = list(dict.fromkeys(args.gpu))
+        record["notes"] = args.notes
+        record["source"] = args.source
+        record["tested"] = [{"date": date.today().isoformat(), "distro": args.distro, "by": args.by}]
+        FIXES.mkdir(parents=True, exist_ok=True)
+        out.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
+        errors = validate_file(out)
+        if errors:
+            out.unlink(missing_ok=True)
+            raise ValueError("; ".join(errors))
+        print(f"Created {out}")
+        return 0
     return 1
 
 
@@ -137,6 +174,17 @@ def main() -> None:
     revert.add_argument("--steam")
     revert.add_argument("--user")
     revert.add_argument("--force", action="store_true")
+    new = sub.add_parser("new")
+    new.add_argument("appid")
+    new.add_argument("--options", required=True)
+    new.add_argument("--source", required=True)
+    new.add_argument("--name")
+    new.add_argument("--steam")
+    new.add_argument("--notes", default="Verified launch options fix.")
+    new.add_argument("--proton")
+    new.add_argument("--gpu", nargs="+", choices=["nvidia", "amd", "intel", "any"])
+    new.add_argument("--distro", default="Linux")
+    new.add_argument("--by", default="contributor")
     args = parser.parse_args()
     try:
         raise SystemExit(run(args))
