@@ -35,6 +35,8 @@ Fix files whose `tested` entries say `ProtonDB report` come from the public [Pro
 
 Built by Gab with help from AI coding tools: [Claude Code](https://claude.com/claude-code) (Anthropic) and [Codex](https://openai.com/codex) (OpenAI) wrote and reviewed much of the code.
 
+Thanks to [@ShashankS1011](https://github.com/ShashankS1011) for the first outside contribution, the `launchfix new` command ([#22](https://github.com/gab496218-ui/launchfix/pull/22)).
+
 ## License
 
 MIT
