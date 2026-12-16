@@ -51,6 +51,9 @@ def localconfig(root: Path, user: str) -> Path:
 
 
 def launch_options(data: dict, appid: str) -> tuple[dict, str]:
+    if not isinstance(data, dict):
+        raise ValueError("invalid localconfig VDF: root node must be a map")
+
     def find(mapping, key):
         for existing, value in mapping.items():
             if existing.casefold() == key.casefold():
@@ -58,12 +61,18 @@ def launch_options(data: dict, appid: str) -> tuple[dict, str]:
         return key, {}
 
     node = data
+    path = []
     for key in ("UserLocalConfigStore", "Software", "Valve", "Steam", "apps", appid):
+        if not isinstance(node, dict):
+            raise ValueError(f"invalid localconfig VDF: {'/'.join(path)} must be a map")
         actual, value = find(node, key)
         if actual not in node:
             node[actual] = {}
         if not isinstance(node[actual], dict):
-            node[actual] = {}
+            raise ValueError(f"invalid localconfig VDF: {'/'.join(path + [actual])} must be a map")
         node = node[actual]
+        path.append(actual)
+    if not isinstance(node, dict):
+        raise ValueError(f"invalid localconfig VDF: {'/'.join(path)} must be a map")
     actual, value = find(node, "LaunchOptions")
     return node, str(value) if actual in node else ""

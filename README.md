@@ -14,6 +14,7 @@ launchfix scan              # installed games that have a known fix
 launchfix show 1091500      # see the fix
 launchfix apply 1091500     # write it into Steam (close Steam first; a backup is made)
 launchfix revert 1091500    # undo
+launchfix update            # download the newest fixes without reinstalling
 ```
 
 ## Add a fix (5 minutes, no Python needed)

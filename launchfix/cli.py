@@ -1,5 +1,9 @@
 import argparse
 import json
+import shutil
+import tarfile
+import tempfile
+import urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
@@ -10,10 +14,33 @@ from .steam import installed_games, launch_options, localconfig, steam_dir
 from .validate import fix_files, validate_file
 
 FIXES = Path(__file__).resolve().parent / "fixes"
+USER_FIXES = Path.home() / ".local/share/launchfix/fixes"  # downloaded by `launchfix update`, wins over the bundled copy
+TARBALL = "https://github.com/gab496218-ui/launchfix/archive/refs/heads/main.tar.gz"
 
 
 def fixes():
-    return {path.stem: (path, yaml.safe_load(path.read_text(encoding="utf-8"))) for path in FIXES.glob("*.yaml")}
+    paths = {p.stem: p for folder in (FIXES, USER_FIXES) for p in folder.glob("*.yaml")}
+    return {stem: (path, yaml.safe_load(path.read_text(encoding="utf-8"))) for stem, path in paths.items()}
+
+
+def update(url: str = TARBALL, dest: Path | None = None) -> int:
+    dest = dest or USER_FIXES
+    dest.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with urllib.request.urlopen(url, timeout=30) as resp, tarfile.open(fileobj=resp, mode="r|gz") as tar:
+        for member in tar:
+            name = Path(member.name)
+            if not member.isfile() or name.parent.name != "fixes" or name.suffix != ".yaml" or name.stem.startswith("_"):
+                continue
+            with tempfile.TemporaryDirectory() as stage:  # the validator wants the real <appid>.yaml name
+                tmp = Path(stage) / name.name
+                tmp.write_bytes(tar.extractfile(member).read())
+                if validate_file(tmp):
+                    continue  # skip a fix that fails validation instead of trusting it
+                shutil.copyfile(tmp, dest / name.name)
+            count += 1
+    print(f"updated {count} fixes in {dest}")
+    return 0
 
 
 def choose_user(root: Path, user: str | None) -> str:
@@ -38,6 +65,8 @@ def load(path: Path) -> dict:
 
 
 def run(args) -> int:
+    if args.command == "update":
+        return update()
     db = fixes()
     if args.command == "validate":
         paths = [Path(p) for p in args.paths] or [FIXES]
@@ -104,7 +133,13 @@ def run(args) -> int:
             raise ValueError("no launchfix backup found")
         previous = launch_options(load(backups[-1]) if backups[-1].stat().st_size else {}, args.appid)[1]
         data = load(path)
-        node, _ = launch_options(data, args.appid)
+        node, current = launch_options(data, args.appid)
+        applied = db.get(args.appid, (None, {}))[1].get("launch_options")
+        if not args.force and (applied is None or current != applied):
+            raise ValueError(
+                f"current launch options changed since apply (current: {current or '(empty)'}); "
+                "pass --force to restore the backup anyway"
+            )
         key = next((key for key in node if key.casefold() == "launchoptions"), "LaunchOptions")
         node[key] = previous
         with path.open("w", encoding="utf-8") as stream:
@@ -157,6 +192,7 @@ def main() -> None:
     validate = sub.add_parser("validate")
     validate.add_argument("paths", nargs="*")
     sub.add_parser("list")
+    sub.add_parser("update", help="download the latest fixes from GitHub")
     show = sub.add_parser("show")
     show.add_argument("appid")
     scan = sub.add_parser("scan")
